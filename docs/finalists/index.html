@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+
+
+    <!-- Pitch Pulse navigation FOUC hotfix v2.3 -->
+    <script>
+      (() => {
+        const html = document.documentElement;
+        let sawSeoShell = false;
+
+        html.classList.add("pitchpulse-js");
+
+        const markApplicationReady = () => {
+          const appRoot = document.getElementById("root");
+
+          if (!appRoot) return;
+
+          if (appRoot.querySelector(".seo-static-shell")) {
+            sawSeoShell = true;
+            return;
+          }
+
+          const suspenseFallback = appRoot.querySelector('[aria-busy="true"]');
+          const hasRenderedContent = appRoot.children.length > 0;
+
+          if (sawSeoShell && hasRenderedContent && !suspenseFallback) {
+            html.classList.add("pitchpulse-app-ready");
+            observer.disconnect();
+          }
+        };
+
+        const observer = new MutationObserver(markApplicationReady);
+        observer.observe(html, { childList: true, subtree: true });
+
+        window.addEventListener("DOMContentLoaded", markApplicationReady, {
+          once: true,
+        });
+
+        window.setTimeout(() => {
+          if (!html.classList.contains("pitchpulse-app-ready")) {
+            html.classList.remove("pitchpulse-js");
+            observer.disconnect();
+          }
+        }, 8000);
+      })();
+    </script>
+    <style>
+      html.pitchpulse-js,
+      html.pitchpulse-js body {
+        min-height: 100%;
+        margin: 0;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js .seo-static-shell {
+        visibility: hidden !important;
+      }
+
+      html.pitchpulse-js #root {
+        min-height: 100vh;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        background:
+          radial-gradient(circle at 72% 18%, rgba(105, 201, 202, 0.14), transparent 40%),
+          radial-gradient(circle at 14% 78%, rgba(18, 111, 127, 0.28), transparent 42%),
+          #0a3741;
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+        content: "";
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 2147483647;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border: 2px solid rgba(105, 201, 202, 0.22);
+        border-top-color: #69c9ca;
+        border-radius: 999px;
+        animation: pitchpulse-boot-spin 720ms linear infinite;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js.pitchpulse-app-ready body::before,
+      html.pitchpulse-js.pitchpulse-app-ready body::after {
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 140ms ease,
+          visibility 0s linear 140ms;
+      }
+
+      @keyframes pitchpulse-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+          animation-duration: 1400ms;
+        }
+      }
+    </style>
+<title>Startup Finalists | Pitch Pulse</title>
+    <meta name="description" content="Discover Pitch Pulse startup finalists and startup showcase finalists across AI, biotech, defense, maritime, blue economy, and ocean technology teams.">
+    <link rel="canonical" href="https://aliagheli72.github.io/pitchpulse-showcase/finalists/">
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0A3741" />
+    <meta name="application-name" content="Pitch Pulse" />
+    <meta name="apple-mobile-web-app-title" content="Pitch Pulse" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <meta property="og:site_name" content="Pitch Pulse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://aliagheli72.github.io/pitchpulse-showcase/finalists/">
+    <meta property="og:title" content="Startup Finalists | Pitch Pulse">
+    <meta property="og:description" content="Discover Pitch Pulse startup finalists and startup showcase finalists across AI, biotech, defense, maritime, blue economy, and ocean technology teams.">
+    <meta property="og:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta
+      property="og:image:secure_url"
+      content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pitch Pulse California startup finalists and session winners" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Startup Finalists | Pitch Pulse">
+    <meta name="twitter:description" content="Discover Pitch Pulse startup finalists and startup showcase finalists across AI, biotech, defense, maritime, blue economy, and ocean technology teams.">
+    <meta name="twitter:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta name="twitter:image:alt" content="Pitch Pulse California startup finalists and session winners" />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="shortcut icon" type="image/png" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/pitchpulse-showcase/apple-touch-icon.png" />
+    <link rel="manifest" href="/pitchpulse-showcase/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/pitchpulse-showcase/llms.txt" title="Pitch Pulse AI-readable overview" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization",
+            "name": "Pitch Pulse",
+            "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://aliagheli72.github.io/pitchpulse-showcase/icon-512.png"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/pitch-pulse-california/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website",
+            "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+            "name": "Pitch Pulse",
+            "publisher": {
+              "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/#webpage",
+            "url": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/",
+            "name": "California Startup Finalists & Winners | Pitch Pulse",
+            "description": "Overall number of applications: 600+. Finalists: 60. Session Winners: 14.",
+            "isPartOf": {
+              "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website"
+            },
+            "about": {
+              "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization"
+            },
+            "mainEntity": {
+              "@id": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/#session-winners"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/#session-winners",
+            "name": "Pitch Pulse Session Winners",
+            "numberOfItems": 14,
+            "itemListElement": [
+              {"@type":"ListItem","position":1,"item":{"@type":"Organization","name":"Tiami Networks","url":"https://www.tiaminetworks.com/"}},
+              {"@type":"ListItem","position":2,"item":{"@type":"Organization","name":"Benthic Spectral Inc.","url":"https://www.benthicspectral.com/"}},
+              {"@type":"ListItem","position":3,"item":{"@type":"Organization","name":"EQUA AI","url":"https://equa.work/"}},
+              {"@type":"ListItem","position":4,"item":{"@type":"Organization","name":"Parakeet Risk","url":"https://parakeetrisk.com/"}},
+              {"@type":"ListItem","position":5,"item":{"@type":"Organization","name":"VagiStem Biotherapeutics","url":"https://www.vagistem.com/"}},
+              {"@type":"ListItem","position":6,"item":{"@type":"Organization","name":"Incuentro","url":"https://www.incuentro.com/"}},
+              {"@type":"ListItem","position":7,"item":{"@type":"Organization","name":"BrainStorm Therapeutics","url":"http://www.brainstormtherapeutics.org/"}},
+              {"@type":"ListItem","position":8,"item":{"@type":"Organization","name":"OxyLo Inc.","url":"http://oxylobio.com/"}},
+              {"@type":"ListItem","position":9,"item":{"@type":"Organization","name":"Vital Ocean","url":"https://www.vitalocean.io/"}},
+              {"@type":"ListItem","position":10,"item":{"@type":"Organization","name":"ARKHAUS","url":"https://arkhaus.co/"}},
+              {"@type":"ListItem","position":11,"item":{"@type":"Organization","name":"Ailytics Pte Ltd","url":"https://ailytics.ai/"}},
+              {"@type":"ListItem","position":12,"item":{"@type":"Organization","name":"Genomtec S.A.","url":"https://genomtec.com/"}},
+              {"@type":"ListItem","position":13,"item":{"@type":"Organization","name":"EyeWind","url":"https://CSUSM.edu"}},
+              {"@type":"ListItem","position":14,"item":{"@type":"Organization","name":"Defined Bioscience Inc","url":"https://www.definedbioscience.com/"}}
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://aliagheli72.github.io/pitchpulse-showcase/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Finalists",
+                "item": "https://aliagheli72.github.io/pitchpulse-showcase/finalists/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      .seo-static-shell{min-height:100vh;background:#0a3741;color:#fff;font-family:Arial,sans-serif;line-height:1.7;padding:32px 24px}.seo-static-wrap{max-width:1040px;margin:0 auto}.seo-static-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:40px}.seo-static-nav div{display:flex;flex-wrap:wrap;gap:18px}.seo-static-shell a{color:#69c9ca}.seo-static-shell h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;max-width:900px}.seo-static-shell h2{margin-top:48px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}.seo-static-shell p,.seo-static-shell li{color:rgba(255,255,255,.8)}.seo-static-shell strong{color:#69c9ca}.seo-static-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.seo-static-card{border:1px solid rgba(105,201,202,.22);border-radius:18px;padding:20px;background:rgba(255,255,255,.035)}
+    </style>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/jsx-runtime-CRITF1BR.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/preload-helper-CKZGB52y.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/react-DIEAv2F6.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/index.min-Dl5MWvNX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/utils-MUgufQlt.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/dist-CG7QMozQ.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/accordion-ClS2gQk-.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/button-C-KhGpb8.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/createLucideIcon-CgGhsA54.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/arrow-down-ByTrq55A.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/x-BhYD6zQS.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/cms-data-OIXFStLP.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/showcaseFaq-BZzZLmCX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/demo-B4B4EMTe.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/main-CMBzpFUd.js"></script>
+    <link rel="stylesheet" crossorigin href="/pitchpulse-showcase/assets/main-DOwwe7gw.css">
+  </head>
+  <body>
+    <div id="root">
+      <main id="main-content" class="seo-static-shell">
+        <div class="seo-static-wrap">
+          <header class="seo-static-nav">
+            <a href="/pitchpulse-showcase/" aria-label="Pitch Pulse home"><img src="/pitchpulse-showcase/pitchpulse2.png" alt="Pitch Pulse" width="156" height="41" /></a>
+            <nav aria-label="Primary navigation"><div><a href="/pitchpulse-showcase/">Home</a><a href="/pitchpulse-showcase/san-diego-startup-showcase/">Showcase</a><a href="/pitchpulse-showcase/finalists/">Finalists</a><a href="/pitchpulse-showcase/sponsorship/">Sponsorship</a></div></nav>
+          </header>
+
+          <article>
+            <p><strong>The Pitch Pulse Pipeline</strong></p>
+            <h1>Startup Finalists &amp; Session Winners</h1>
+            <p>
+              Overall number of applications: 600+. Finalists: 60. Session Winners: 14.
+            </p>
+
+            <h2>14 Pitch Pulse session winners</h2>
+            <ul>
+              <li><strong>Tiami Networks</strong> — Defense &amp; Security, Traction</li>
+              <li><strong>Benthic Spectral Inc.</strong> — Defense &amp; Security, Concept</li>
+              <li><strong>EQUA AI</strong> — Artificial Intelligence</li>
+              <li><strong>Parakeet Risk</strong> — Artificial Intelligence</li>
+              <li><strong><a href="/pitchpulse-showcase/finalists/vagistem-biotherapeutics/">VagiStem Biotherapeutics</a></strong> — Bio, Concept</li>
+              <li><strong>Incuentro</strong> — Bio, Concept</li>
+              <li><strong>BrainStorm Therapeutics</strong> — Bio, Traction</li>
+              <li><strong>OxyLo Inc.</strong> — Bio, Traction</li>
+              <li><strong>Vital Ocean</strong> — Maritime</li>
+              <li><strong>ARKHAUS</strong> — Maritime</li>
+              <li><strong><a href="/pitchpulse-showcase/finalists/ailytics-pte-ltd/">Ailytics Pte Ltd</a></strong> — Global to San Diego</li>
+              <li><strong><a href="/pitchpulse-showcase/finalists/genomtec-sa/">Genomtec S.A.</a></strong> — Global to San Diego</li>
+              <li><strong><a href="/pitchpulse-showcase/finalists/eyewind/">EyeWind</a></strong> — Global to San Diego</li>
+              <li><strong><a href="/pitchpulse-showcase/finalists/defined-bioscience-inc/">Defined Bioscience Inc</a></strong> — 2026 Startup World Cup La Jolla Regional Winner</li>
+            </ul>
+
+            <h2>Published startup finalist directory</h2>
+            <div class="seo-static-grid">
+              <section class="seo-static-card">
+                <h3>Defense &amp; Security startups</h3>
+                <p>Smart Jet Aviation LLC — PreFlight Guard; Lorica Technologies; NouchiX; Genesis Codes Inc.; Tiami Networks; Patero; EveryKey; SLAMEYE; JELLYSPACE; Benthic Spectral Inc.; AutonomyOps; OrbitalSentinel; and Feather Dynamics.</p>
+              </section>
+              <section class="seo-static-card">
+                <h3>Artificial intelligence startups</h3>
+                <p>GyftPro; EQUA AI; Crave; Parakeet Risk; Gauge Freedom; Krowd Guide; Face-Date; Midlyr; Ocuelar; and NeuroNet.</p>
+              </section>
+              <section class="seo-static-card">
+                <h3>Biotechnology and health startups</h3>
+                <p>Mustard Bio; <a href="/pitchpulse-showcase/finalists/vagistem-biotherapeutics/">VagiStem Biotherapeutics</a>; OrganoCore Biolab; Rynix; Incuentro; BrainStorm Therapeutics; OxyLo Inc.; GIANT Biosystems; Third Element Bio; Vertical Longevity; and D&amp;P Bioinnovations.</p>
+              </section>
+              <section class="seo-static-card">
+                <h3>Global to San Diego startups</h3>
+                <p>SupraOS; Forte Biotech; Calfix Bio; NeuroAcoustics; Genomtec S.A.; EyeWind; AlterEcho; Defined Bioscience Inc; Ailytics Pte Ltd; Serwas; Popper Power; and Rynix.</p>
+              </section>
+            </div>
+
+            <p>Use the interactive directory to search by startup name, vertical, stage, winner status, or technology keyword. Explore the <a href="/pitchpulse-showcase/san-diego-startup-showcase/">San Diego finalist showcase</a>, or review <a href="/pitchpulse-showcase/sponsorship/">Grand Finale sponsorship opportunities</a>.</p>
+          </article>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

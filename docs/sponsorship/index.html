@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+
+
+    <!-- Pitch Pulse navigation FOUC hotfix v2.3 -->
+    <script>
+      (() => {
+        const html = document.documentElement;
+        let sawSeoShell = false;
+
+        html.classList.add("pitchpulse-js");
+
+        const markApplicationReady = () => {
+          const appRoot = document.getElementById("root");
+
+          if (!appRoot) return;
+
+          if (appRoot.querySelector(".seo-static-shell")) {
+            sawSeoShell = true;
+            return;
+          }
+
+          const suspenseFallback = appRoot.querySelector('[aria-busy="true"]');
+          const hasRenderedContent = appRoot.children.length > 0;
+
+          if (sawSeoShell && hasRenderedContent && !suspenseFallback) {
+            html.classList.add("pitchpulse-app-ready");
+            observer.disconnect();
+          }
+        };
+
+        const observer = new MutationObserver(markApplicationReady);
+        observer.observe(html, { childList: true, subtree: true });
+
+        window.addEventListener("DOMContentLoaded", markApplicationReady, {
+          once: true,
+        });
+
+        window.setTimeout(() => {
+          if (!html.classList.contains("pitchpulse-app-ready")) {
+            html.classList.remove("pitchpulse-js");
+            observer.disconnect();
+          }
+        }, 8000);
+      })();
+    </script>
+    <style>
+      html.pitchpulse-js,
+      html.pitchpulse-js body {
+        min-height: 100%;
+        margin: 0;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js .seo-static-shell {
+        visibility: hidden !important;
+      }
+
+      html.pitchpulse-js #root {
+        min-height: 100vh;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        background:
+          radial-gradient(circle at 72% 18%, rgba(105, 201, 202, 0.14), transparent 40%),
+          radial-gradient(circle at 14% 78%, rgba(18, 111, 127, 0.28), transparent 42%),
+          #0a3741;
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+        content: "";
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 2147483647;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border: 2px solid rgba(105, 201, 202, 0.22);
+        border-top-color: #69c9ca;
+        border-radius: 999px;
+        animation: pitchpulse-boot-spin 720ms linear infinite;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js.pitchpulse-app-ready body::before,
+      html.pitchpulse-js.pitchpulse-app-ready body::after {
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 140ms ease,
+          visibility 0s linear 140ms;
+      }
+
+      @keyframes pitchpulse-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+          animation-duration: 1400ms;
+        }
+      }
+    </style>
+<title>Startup Event Sponsorship | Pitch Pulse</title>
+    <meta name="description" content="Explore startup event sponsorship with Pitch Pulse to reach founders, investors, and startup ecosystem partners through showcase programming.">
+    <link rel="canonical" href="https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/">
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0A3741" />
+    <meta name="application-name" content="Pitch Pulse" />
+    <meta name="apple-mobile-web-app-title" content="Pitch Pulse" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <meta property="og:site_name" content="Pitch Pulse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/">
+    <meta property="og:title" content="Startup Event Sponsorship | Pitch Pulse">
+    <meta property="og:description" content="Explore startup event sponsorship with Pitch Pulse to reach founders, investors, and startup ecosystem partners through showcase programming.">
+    <meta property="og:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta
+      property="og:image:secure_url"
+      content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pitch Pulse startup event sponsorship in San Diego" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Startup Event Sponsorship | Pitch Pulse">
+    <meta name="twitter:description" content="Explore startup event sponsorship with Pitch Pulse to reach founders, investors, and startup ecosystem partners through showcase programming.">
+    <meta name="twitter:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Pitch Pulse startup event sponsorship in San Diego"
+    />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="shortcut icon" type="image/png" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/pitchpulse-showcase/apple-touch-icon.png" />
+    <link rel="manifest" href="/pitchpulse-showcase/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/pitchpulse-showcase/llms.txt" title="Pitch Pulse AI-readable overview" />
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization",
+      "name": "Pitch Pulse",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://aliagheli72.github.io/pitchpulse-showcase/icon-512.png"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/pitch-pulse-california/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+      "name": "Pitch Pulse",
+      "publisher": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/#webpage",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/",
+      "name": "Startup Event Sponsorship in San Diego | Pitch Pulse",
+      "description": "Partner with Pitch Pulse at the Nov. 4, 2026 Grand Finale during San Diego Startup Week. Explore startup event sponsorship tiers and benefits.",
+      "isPartOf": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aliagheli72.github.io/pitchpulse-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sponsorship",
+          "item": "https://aliagheli72.github.io/pitchpulse-showcase/sponsorship/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <style>
+      .seo-static-shell{min-height:100vh;background:#0a3741;color:#fff;font-family:Arial,sans-serif;line-height:1.7;padding:32px 24px}.seo-static-wrap{max-width:1040px;margin:0 auto}.seo-static-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:40px}.seo-static-nav div{display:flex;flex-wrap:wrap;gap:18px}.seo-static-shell a{color:#69c9ca}.seo-static-shell h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;max-width:900px}.seo-static-shell h2{margin-top:48px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}.seo-static-shell h3{margin:0}.seo-static-shell p,.seo-static-shell li{color:rgba(255,255,255,.8)}.seo-static-shell strong{color:#69c9ca}.seo-static-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.seo-static-card{border:1px solid rgba(105,201,202,.22);border-radius:18px;padding:20px;background:rgba(255,255,255,.035)}.seo-static-price{display:block;margin:8px 0;color:#69c9ca;font-size:1.25rem;font-weight:700}
+    </style>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/jsx-runtime-CRITF1BR.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/preload-helper-CKZGB52y.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/react-DIEAv2F6.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/index.min-Dl5MWvNX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/utils-MUgufQlt.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/dist-CG7QMozQ.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/accordion-ClS2gQk-.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/button-C-KhGpb8.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/createLucideIcon-CgGhsA54.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/arrow-down-ByTrq55A.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/x-BhYD6zQS.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/cms-data-OIXFStLP.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/showcaseFaq-BZzZLmCX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/demo-B4B4EMTe.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/main-CMBzpFUd.js"></script>
+    <link rel="stylesheet" crossorigin href="/pitchpulse-showcase/assets/main-DOwwe7gw.css">
+  </head>
+  <body>
+    <div id="root">
+      <main id="main-content" class="seo-static-shell">
+        <div class="seo-static-wrap">
+          <header class="seo-static-nav">
+            <a href="/pitchpulse-showcase/" aria-label="Pitch Pulse home"><img src="/pitchpulse-showcase/pitchpulse2.png" alt="Pitch Pulse" width="156" height="41" /></a>
+            <nav aria-label="Primary navigation"><div><a href="/pitchpulse-showcase/">Home</a><a href="/pitchpulse-showcase/san-diego-startup-showcase/">Showcase</a><a href="/pitchpulse-showcase/finalists/">Finalists</a><a href="/pitchpulse-showcase/sponsorship/">Sponsorship</a></div></nav>
+          </header>
+
+          <article>
+            <p><strong>California Startup Ecosystem</strong></p>
+            <h1>Pitch Pulse Grand Finale sponsorship</h1>
+            <p>
+              Pitch Pulse is a year-long startup pitch platform connecting founders,
+              investors, universities, corporate innovators, and ecosystem leaders.
+              The journey culminates on November 4, 2026, during San Diego Startup Week,
+              with a curated Startup Expo, live startup pitches, and founder-investor connections.
+            </p>
+
+            <h2>Why sponsor a Pitch Pulse startup event?</h2>
+            <div class="seo-static-grid">
+              <section class="seo-static-card"><h3>Founder access</h3><p>Build relationships with high-potential founders and connect startups with resources and partnerships that help them scale.</p></section>
+              <section class="seo-static-card"><h3>Ecosystem visibility</h3><p>Position your organization as a trusted partner across California's innovation community.</p></section>
+              <section class="seo-static-card"><h3>Final showcase presence</h3><p>Join a curated Startup Expo, live startup pitches, and conversations with investors and innovation leaders.</p></section>
+            </div>
+
+            <h2>Startup event sponsorship packages</h2>
+            <div class="seo-static-grid">
+              <section class="seo-static-card"><h3>Exclusive Banking Sponsorship</h3><span class="seo-static-price">Recommended Investment | $10,000</span><p>A dedicated sponsorship package for banks looking to build visibility and engage directly with founders participating in Pitch Pulse.</p><ul><li>Exclusive Banking Sponsor Designation for Pitch Pulse 2026</li><li>Prominent Brand Placement on the Event Website and at the Final Showcase</li><li>Brief Opening Stage Address Before the Main Pitch Session</li><li>Dedicated Showcase Table for Banking Service Introductions and Direct Participant Engagement</li><li>One Branded Sponsor Video Produced from Event Footage, Delivered to Your Team and Distributed to All Participants After the Event</li></ul></section>
+              <section class="seo-static-card"><h3>Exclusive Legal Sponsorship</h3><span class="seo-static-price">Recommended Investment | $10,000*</span><p>Position your firm as a legal resource for Pitch Pulse founders and introduce your services through the event and post-event communications.</p><ul><li>Official Legal Sponsor Designation within the Pitch Pulse Ecosystem</li><li>Brand Placement on the Event Website and Shared Sponsor Slide</li><li>Inclusion of One Legal Checklist or Guide Supplied by Your Team in the Post-Event Email to All Participants</li><li>Brief Host-Led Recognition of Your Firm and Founder-Focused Legal Services During the Final Showcase</li><li>Inclusion of Your Consultation Booking Link or Founder Offer in the Post-Event Email</li></ul></section>
+              <section class="seo-static-card"><h3>Vertical Sponsor</h3><span class="seo-static-price">Recommended Investment | $5,000</span><p>Own a visible position within one selected Pitch Pulse vertical and connect your brand with the founders and companies participating in that track.</p><ul><li>Vertical Naming Recognition on the Selected Track’s Webpage and Session Slides: “[Track Name], sponsored by [Your Brand]”</li><li>One Judging Seat for a Qualified Representative in the Relevant Vertical, Subject to Event Judging Criteria</li><li>Host-Led On-Stage Brand Introduction Before the Selected Track’s Pitches</li><li>One Vertical-Specific Branded Highlights Video, Delivered to Your Team and Distributed to Participants in the Selected Track</li></ul></section>
+              <section class="seo-static-card"><h3>Community Sponsor</h3><span class="seo-static-price">Recommended Investment | $2,000*</span><p>A simple way to support the Pitch Pulse community while gaining brand visibility across selected event touchpoints.</p><ul><li>Brand Placement in the Website’s Community Sponsors Section</li><li>Shared Name or Logo Presence Alongside Fellow Community Sponsors at the Event’s Existing Welcome Area</li><li>Collective On-Stage Recognition During the Host’s Community Sponsor Acknowledgments</li><li>Logo Inclusion in the Closing Sponsor Credits of the Event Recap Video Distributed to All Participants</li></ul></section>
+            </div>
+
+            <h2>Pitch Pulse 2026 sponsors</h2>
+            <div class="seo-static-grid">
+              <section class="seo-static-card"><h3>Womble Bond Dickinson</h3><p>Exclusive Legal Sponsor</p></section>
+              <section class="seo-static-card"><h3>Leader Bank</h3><p>Exclusive Banking Sponsor</p></section>
+              <section class="seo-static-card"><h3>TechCon Global</h3><p>Community Sponsor</p></section>
+              <section class="seo-static-card"><h3>Kiln</h3><p>Community Sponsor</p></section>
+              <section class="seo-static-card"><h3>San Diego Regional EDC</h3><p>Community Sponsor</p></section>
+            </div>
+
+            <p>Enable JavaScript to use the sponsorship inquiry form, review the <a href="/pitchpulse-showcase/san-diego-startup-showcase/">San Diego startup showcase</a>, and explore the <a href="/pitchpulse-showcase/finalists/">startup finalist directory</a>.</p>
+          </article>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+function e(){window.alert(`Portfolio demo: forms are disabled. No information is sent or stored.`)}export{e as t};

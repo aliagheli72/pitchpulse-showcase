@@ -1,0 +1,1 @@
+import{o as e,t}from"./jsx-runtime-CRITF1BR.js";import{t as n}from"./react-DIEAv2F6.js";var r=e(n(),1),i=t();function a({as:e=`p`,text:t=``,className:n=``,onAnimationComplete:a}){return(0,r.useEffect)(()=>{a?.()},[a]),(0,i.jsx)(e,{className:n,children:t})}export{a as t};

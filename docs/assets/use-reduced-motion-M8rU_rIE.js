@@ -1,0 +1,1 @@
+import{o as e}from"./jsx-runtime-CRITF1BR.js";import{t}from"./react-DIEAv2F6.js";import{d as n,l as r,u as i}from"./proxy-yJlJvx8r.js";var a=e(t(),1);function o(){!i.current&&r();let[e]=(0,a.useState)(n.current);return e}export{o as t};

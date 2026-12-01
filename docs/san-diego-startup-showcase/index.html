@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+
+
+    <!-- Pitch Pulse navigation FOUC hotfix v2.3 -->
+    <script>
+      (() => {
+        const html = document.documentElement;
+        let sawSeoShell = false;
+
+        html.classList.add("pitchpulse-js");
+
+        const markApplicationReady = () => {
+          const appRoot = document.getElementById("root");
+
+          if (!appRoot) return;
+
+          if (appRoot.querySelector(".seo-static-shell")) {
+            sawSeoShell = true;
+            return;
+          }
+
+          const suspenseFallback = appRoot.querySelector('[aria-busy="true"]');
+          const hasRenderedContent = appRoot.children.length > 0;
+
+          if (sawSeoShell && hasRenderedContent && !suspenseFallback) {
+            html.classList.add("pitchpulse-app-ready");
+            observer.disconnect();
+          }
+        };
+
+        const observer = new MutationObserver(markApplicationReady);
+        observer.observe(html, { childList: true, subtree: true });
+
+        window.addEventListener("DOMContentLoaded", markApplicationReady, {
+          once: true,
+        });
+
+        window.setTimeout(() => {
+          if (!html.classList.contains("pitchpulse-app-ready")) {
+            html.classList.remove("pitchpulse-js");
+            observer.disconnect();
+          }
+        }, 8000);
+      })();
+    </script>
+    <style>
+      html.pitchpulse-js,
+      html.pitchpulse-js body {
+        min-height: 100%;
+        margin: 0;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js .seo-static-shell {
+        visibility: hidden !important;
+      }
+
+      html.pitchpulse-js #root {
+        min-height: 100vh;
+        background: #0a3741;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        background:
+          radial-gradient(circle at 72% 18%, rgba(105, 201, 202, 0.14), transparent 40%),
+          radial-gradient(circle at 14% 78%, rgba(18, 111, 127, 0.28), transparent 42%),
+          #0a3741;
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+        content: "";
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 2147483647;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border: 2px solid rgba(105, 201, 202, 0.22);
+        border-top-color: #69c9ca;
+        border-radius: 999px;
+        animation: pitchpulse-boot-spin 720ms linear infinite;
+        pointer-events: none;
+      }
+
+      html.pitchpulse-js.pitchpulse-app-ready body::before,
+      html.pitchpulse-js.pitchpulse-app-ready body::after {
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 140ms ease,
+          visibility 0s linear 140ms;
+      }
+
+      @keyframes pitchpulse-boot-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html.pitchpulse-js:not(.pitchpulse-app-ready) body::after {
+          animation-duration: 1400ms;
+        }
+      }
+    </style>
+<title>San Diego Startup Showcase | Pitch Pulse</title>
+    <meta name="description" content="Relive the Pitch Pulse Grand Finale on November 4, 2026 at UC San Diego: 13 startup finalists, winner Vital Ocean, and event highlights.">
+    <link rel="canonical" href="https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#0A3741" />
+    <meta name="application-name" content="Pitch Pulse" />
+    <meta name="apple-mobile-web-app-title" content="Pitch Pulse" />
+    <meta property="og:site_name" content="Pitch Pulse" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/">
+    <meta property="og:title" content="San Diego Startup Showcase | Pitch Pulse">
+    <meta property="og:description" content="Relive the Pitch Pulse Grand Finale on November 4, 2026 at UC San Diego: 13 startup finalists, winner Vital Ocean, and event highlights.">
+    <meta property="og:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta property="og:image:secure_url" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pitch Pulse San Diego startup showcase 2026" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="San Diego Startup Showcase | Pitch Pulse">
+    <meta name="twitter:description" content="Relive the Pitch Pulse Grand Finale on November 4, 2026 at UC San Diego: 13 startup finalists, winner Vital Ocean, and event highlights.">
+    <meta name="twitter:image" content="https://aliagheli72.github.io/pitchpulse-showcase/og-image.png" />
+    <meta name="twitter:image:alt" content="Pitch Pulse San Diego startup showcase 2026" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="shortcut icon" type="image/png" href="/pitchpulse-showcase/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/pitchpulse-showcase/apple-touch-icon.png" />
+    <link rel="manifest" href="/pitchpulse-showcase/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/pitchpulse-showcase/llms.txt" title="Pitch Pulse AI-readable overview" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization",
+      "name": "Pitch Pulse",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://aliagheli72.github.io/pitchpulse-showcase/icon-512.png"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/pitch-pulse-california/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/",
+      "name": "Pitch Pulse",
+      "publisher": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/#webpage",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/",
+      "name": "San Diego Startup Showcase 2026 | Pitch Pulse",
+      "description": "Relive the Pitch Pulse Grand Finale on November 4, 2026 at UC San Diego: 13 startup finalists, winner Vital Ocean, and event highlights.",
+      "isPartOf": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#website"
+      },
+      "mainEntity": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/#event"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Event",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/#event",
+      "name": "Pitch Pulse Grand Finale 2026",
+      "description": "The first-ever Pitch Pulse Grand Finale took place on November 4, 2026, in collaboration with the Startup World Cup during San Diego Startup Week.",
+      "startDate": "2026-11-04T15:00:00-08:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": "https://aliagheli72.github.io/pitchpulse-showcase/og-image.png",
+      "url": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/",
+      "location": {
+        "@type": "Place",
+        "name": "UC San Diego, Design and Innovation Building",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Diego",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        }
+      },
+      "organizer": {
+        "@id": "https://aliagheli72.github.io/pitchpulse-showcase/#organization"
+      },
+      "endDate": "2026-11-04T18:30:00-08:00"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aliagheli72.github.io/pitchpulse-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "San Diego Startup Showcase",
+          "item": "https://aliagheli72.github.io/pitchpulse-showcase/san-diego-startup-showcase/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <style>
+      .seo-static-shell{min-height:100vh;background:#0a3741;color:#fff;font-family:Arial,sans-serif;line-height:1.7;padding:32px 24px}.seo-static-wrap{max-width:1040px;margin:0 auto}.seo-static-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:40px}.seo-static-nav div{display:flex;flex-wrap:wrap;gap:18px}.seo-static-shell a{color:#69c9ca}.seo-static-shell h1{font-size:clamp(2.2rem,7vw,4.8rem);line-height:1.05;max-width:920px}.seo-static-shell h2{margin-top:48px;font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.2}.seo-static-shell h3{margin-top:24px}.seo-static-shell p,.seo-static-shell li{color:rgba(255,255,255,.8)}.seo-static-shell strong{color:#69c9ca}.seo-static-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.seo-static-card{border:1px solid rgba(105,201,202,.22);border-radius:18px;padding:20px;background:rgba(255,255,255,.035)}
+    </style>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/jsx-runtime-CRITF1BR.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/preload-helper-CKZGB52y.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/react-DIEAv2F6.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/index.min-Dl5MWvNX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/utils-MUgufQlt.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/dist-CG7QMozQ.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/accordion-ClS2gQk-.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/button-C-KhGpb8.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/createLucideIcon-CgGhsA54.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/arrow-down-ByTrq55A.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/x-BhYD6zQS.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/cms-data-OIXFStLP.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/showcaseFaq-BZzZLmCX.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/demo-B4B4EMTe.js"></script>
+    <script type="module" crossorigin src="/pitchpulse-showcase/assets/main-CMBzpFUd.js"></script>
+    <link rel="stylesheet" crossorigin href="/pitchpulse-showcase/assets/main-DOwwe7gw.css">
+  </head>
+  <body>
+    <div id="root">
+      <main id="main-content" class="seo-static-shell">
+        <div class="seo-static-wrap">
+          <header class="seo-static-nav">
+            <a href="/pitchpulse-showcase/" aria-label="Pitch Pulse home"><img src="/pitchpulse-showcase/pitchpulse2.png" alt="Pitch Pulse" width="156" height="41" /></a>
+            <nav aria-label="Primary navigation"><div><a href="/pitchpulse-showcase/">Home</a><a href="/pitchpulse-showcase/san-diego-startup-showcase/">Showcase</a><a href="/pitchpulse-showcase/finalists/">Finalists</a><a href="/pitchpulse-showcase/sponsorship/">Sponsorship</a></div></nav>
+          </header>
+          <article>
+<h1>San Diego Startup Showcase 2026</h1>
+<p>The first-ever Pitch Pulse Grand Finale took place on November 4, 2026, in collaboration with the Startup World Cup during San Diego Startup Week.</p>
+<p>The event featured a Startup Showcase Expo followed by a live Pitch Competition, bringing together 13 finalists from around the world.</p>
+<p>The Grand Finale marked the culmination of an eight-month online competition across five verticals: Bio &amp; Health, AI, Security &amp; Defense, Maritime, and International Innovation.</p>
+<p>Founders, investors, and industry leaders came together for an afternoon of innovation, pitching, and networking.</p>
+<p><strong>November 4, 2026 | 3:00 PM – 6:30 PM</strong></p><p>San Diego Startup Week | UC San Diego, Design and Innovation Building</p><h2>Meet the 13 Startup Representatives</h2><p>Representing five verticals and a diverse range of industries, meet the 13 startups selected to represent their respective categories at the Pitch Pulse Grand Finale 2026.</p><ul><li><a href="/pitchpulse-showcase/finalists/vagistem-biotherapeutics/"><img src="/pitchpulse-showcase/showcase-2026/logos/vagistem-biotherapeutics.png" width="1024" height="819" alt="" loading="lazy" style="max-width:140px;height:auto" />VagiStem Biotherapeutics</a></li><li><a href="/pitchpulse-showcase/finalists/brainstorm-therapeutics/"><img src="/pitchpulse-showcase/showcase-2026/logos/brainstorm-therapeutics.png" width="1113" height="568" alt="" loading="lazy" style="max-width:140px;height:auto" />BrainStorm Therapeutics</a></li><li><a href="/pitchpulse-showcase/finalists/dp-bioinnovations/"><img src="/pitchpulse-showcase/showcase-2026/logos/dp-bioinnovations.png" width="395" height="80" alt="" loading="lazy" style="max-width:140px;height:auto" />D&amp;P Bioinnovations</a></li><li><a href="/pitchpulse-showcase/finalists/tiami-networks/"><img src="/pitchpulse-showcase/showcase-2026/logos/tiami-networks.png" width="1292" height="366" alt="" loading="lazy" style="max-width:140px;height:auto" />Tiami Networks Inc</a></li><li><a href="/pitchpulse-showcase/finalists/everykey/"><img src="/pitchpulse-showcase/showcase-2026/logos/everykey.png" width="1182" height="298" alt="" loading="lazy" style="max-width:140px;height:auto" />EveryKey</a></li><li><a href="/pitchpulse-showcase/finalists/vital-ocean/"><img src="/pitchpulse-showcase/showcase-2026/logos/vital-ocean.png" width="1128" height="291" alt="" loading="lazy" style="max-width:140px;height:auto" />Vital Ocean</a></li><li><a href="/pitchpulse-showcase/finalists/marineflow-ai/"><img src="/pitchpulse-showcase/showcase-2026/logos/marineflow-ai.png" width="2048" height="537" alt="" loading="lazy" style="max-width:140px;height:auto" />MarineFlow AI</a></li><li><a href="/pitchpulse-showcase/finalists/genomtec-sa/"><img src="/pitchpulse-showcase/showcase-2026/logos/genomtec-sa.png" width="406" height="74" alt="" loading="lazy" style="max-width:140px;height:auto" />Genomtec S.A.</a></li><li><a href="/pitchpulse-showcase/finalists/ailytics-pte-ltd/"><img src="/pitchpulse-showcase/showcase-2026/logos/ailytics-pte-ltd.png" width="1600" height="474" alt="" loading="lazy" style="max-width:140px;height:auto" />Ailytics Pte Ltd</a></li><li><a href="/pitchpulse-showcase/finalists/eyewind/"><img src="/pitchpulse-showcase/showcase-2026/logos/eyewind.png" width="712" height="207" alt="" loading="lazy" style="max-width:140px;height:auto" />EyeWind</a></li><li><a href="/pitchpulse-showcase/finalists/alterecho/"><img src="/pitchpulse-showcase/showcase-2026/logos/alterecho.png" width="1427" height="349" alt="" loading="lazy" style="max-width:140px;height:auto" />AlterEcho</a></li><li><a href="https://fcbio.net/"><img src="/pitchpulse-showcase/showcase-2026/logos/fluidiconic-bio.png" width="625" height="272" alt="" loading="lazy" style="max-width:140px;height:auto" />Fluidiconic Bio</a></li><li><a href="https://www.magvoltsenergy.com/"><img src="/pitchpulse-showcase/showcase-2026/logos/magvolts-energy.png" width="499" height="500" alt="" loading="lazy" style="max-width:140px;height:auto" />Magvolts Energy</a></li></ul><h2>Pitch Pulse 2026 Winner</h2><h3>Vital Ocean — Winner of Pitch Pulse Grand Finale 2026</h3><p>As the Pitch Pulse 2026 winner, <a href="/pitchpulse-showcase/finalists/vital-ocean/">Vital Ocean</a> earned a direct invitation to the Startup World Cup Grand Finale 2027.</p><h2>Relive the Highlights</h2><div class="seo-static-grid"><img src="/pitchpulse-showcase/showcase-2026/gallery/107A3789.webp" width="2048" height="1583" alt="Pitch Pulse Grand Finale 2026 event photo 1" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/107A3793.webp" width="2048" height="1365" alt="Pitch Pulse Grand Finale 2026 event photo 2" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/107A3795.webp" width="2048" height="1583" alt="Pitch Pulse Grand Finale 2026 event photo 3" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/338A8804.webp" width="2048" height="1365" alt="Pitch Pulse Grand Finale 2026 event photo 4" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/338A8811.webp" width="2048" height="1365" alt="Pitch Pulse Grand Finale 2026 event photo 5" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/338A8809.webp" width="2048" height="1152" alt="Pitch Pulse Grand Finale 2026 event photo 6" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/107A3798.webp" width="1638" height="2048" alt="Pitch Pulse Grand Finale 2026 event photo 7" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/107A3799.webp" width="1365" height="2048" alt="Pitch Pulse Grand Finale 2026 event photo 8" loading="lazy" style="max-width:100%;height:auto" /><img src="/pitchpulse-showcase/showcase-2026/gallery/338A8803.webp" width="2048" height="1152" alt="Pitch Pulse Grand Finale 2026 event photo 9" loading="lazy" style="max-width:100%;height:auto" /></div><h2>Sponsors &amp; Partners</h2><p><a href="/pitchpulse-showcase/sponsorship/">Explore Sponsorship</a></p><h2>Explore the startups selected across Pitch Pulse verticals</h2><p>Overall number of applications: 600+ · Finalists: 60 · Session Winners: 14</p><p><a href="/pitchpulse-showcase/finalists/">View Startup Finalists</a></p><section id="looking-ahead"><h2>Looking Ahead</h2><p>Pitch Pulse is just getting started. We're continuing to create opportunities for founders to showcase their innovations, connect with the startup ecosystem, and take their ventures to the next level.</p><p>Stay tuned for what's next.</p><h3>Be Part of What's Next</h3><p>Pitch Pulse continues to bring ambitious founders, innovative startups, and the global startup ecosystem together. Stay connected and be part of the next chapter of Pitch Pulse.</p><p><a href="/pitchpulse-showcase/#contact-form">Contact &amp; Waitlist Form</a></p></section><section id="apply"><p><a href="/pitchpulse-showcase/finalists/vital-ocean/"><img src="/pitchpulse-showcase/showcase-2026/logos/vital-ocean.png" width="1128" height="291" alt="Vital Ocean" loading="lazy" style="max-width:220px;height:auto" /></a></p><p><a href="/pitchpulse-showcase/finalists/vital-ocean/">Vital Ocean — Winner of Pitch Pulse Grand Finale 2026</a></p><h2>Stay tuned for Pitch Pulse 2027.</h2></section><section id="faq"><h2>San Diego startup showcase FAQ</h2><details><summary>When did the Grand Finale take place?</summary><p>November 4, 2026 | 3:00 PM – 6:30 PM, during San Diego Startup Week.</p></details><details><summary>Where was the Grand Finale held?</summary><p>UC San Diego, Design and Innovation Building.</p></details><details><summary>Who won Pitch Pulse Grand Finale 2026?</summary><p>Vital Ocean. As the Pitch Pulse 2026 winner, Vital Ocean earned a direct invitation to the Startup World Cup Grand Finale 2027.</p></details></section>
+</article>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

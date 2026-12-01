@@ -1,0 +1,1 @@
+import{o as e}from"./jsx-runtime-CRITF1BR.js";import{t}from"./react-DIEAv2F6.js";import{t as n}from"./cms-data-OIXFStLP.js";var r=e(t(),1);function i(){return(0,r.useContext)(n)}export{i as t};

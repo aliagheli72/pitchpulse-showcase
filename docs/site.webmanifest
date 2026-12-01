@@ -1,0 +1,24 @@
+{
+  "name": "Pitch Pulse",
+  "short_name": "Pitch Pulse",
+  "description": "Pitch Pulse connects early-stage startups with investors, experts, and California innovation ecosystem leaders through curated pitch sessions.",
+  "start_url": "/pitchpulse-showcase/",
+  "scope": "/pitchpulse-showcase/",
+  "display": "standalone",
+  "background_color": "#0A3741",
+  "theme_color": "#0A3741",
+  "icons": [
+    {
+      "src": "/pitchpulse-showcase/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pitchpulse-showcase/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
